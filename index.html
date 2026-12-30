@@ -2,425 +2,538 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>休蛋幾勒</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥚</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg: #FBF3DF;
-    --card: #FFFFFF;
-    --card-border: #EDE0BE;
-    --ink: #3D2B1F;
-    --ink-soft: #8B7355;
-    --yolk: #F0A73B;
-    --yolk-deep: #D98E1F;
-    --sage: #6B8E5A;
-    --sage-bg: #E9F0E3;
-    --amber-bg: #FCEAC9;
-    --amber-ink: #9C6B12;
-    --line: #F0E4C6;
+    /* 參考圖配色：暖米色底 + 深藍青墨色，淡藍與霧玫瑰紅只當點綴 */
+    --ink:#4A3F3C;
+    --mid:#6A5D59;
+    --tone:#9A8F8A;
+    --bg:#E2DAC5;
+    --paper:#EEE8D6;
+    --paper2:#D9D0B8;
+    --field:#F7F3E6;
+    --muted:#6B605C;
+    --on-ink:#E2DAC5;
+    --red:#B04E4E;
+    --red-dark:#8E3A3B;
+    --red-soft:#EBCFC8;
+    --accent:#B3CAD3;
+    --accent-soft:#D3E2E6;
+    --blue:#4A3F3C;
+    --blue-soft:#D3E2E6;
+    --px:'DotGothic16','Noto Sans TC',-apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
+    --en:'Press Start 2P','DotGothic16',monospace;
   }
-  *{box-sizing:border-box;}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body *{font-weight:400;font-synthesis:none;}
+  html{scroll-padding-top:env(safe-area-inset-top,0px);}
   body{
     margin:0;
-    background:var(--bg);
     color:var(--ink);
-    font-family:'Inter',sans-serif;
-    -webkit-font-smoothing:antialiased;
+    font-family:var(--px);
+    font-size:15px;
+    background-color:var(--bg);
+    background-image:
+      linear-gradient(rgba(74,63,60,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(74,63,60,.06) 1px, transparent 1px);
+    background-size:4px 4px;
   }
-  .wrap{
-    max-width:600px;
-    margin:0 auto;
-    padding:28px 18px 60px;
-  }
-  header{
-    margin-bottom:22px;
-  }
-  header h1{
-    font-family:'Baloo 2',sans-serif;
-    font-weight:700;
-    font-size:28px;
-    margin:0 0 4px;
-    letter-spacing:-0.01em;
-  }
-  header p{
-    margin:0;
-    color:var(--ink-soft);
-    font-size:14px;
-    line-height:1.6;
-  }
-  .card{
-    background:var(--card);
-    border:1px solid var(--card-border);
-    border-radius:18px;
-    padding:18px;
-    margin-bottom:16px;
-  }
-  .card h2{
-    font-family:'Baloo 2',sans-serif;
-    font-size:16px;
-    margin:0 0 14px;
-    font-weight:600;
-  }
-  .row{
+  button, input, select{font-family:var(--px);}
+  button{cursor:pointer;}
+  .spr{display:block;}
+
+  /* ===== 主機上緣 ===== */
+  .topbar{
+    background:var(--ink);
+    color:var(--on-ink);
+    padding:calc(8px + env(safe-area-inset-top,0px)) 16px 8px;
     display:flex;
+    align-items:center;
+    gap:8px;
+    font-family:var(--en);
+    font-size:8px;
+    letter-spacing:.08em;
+  }
+  .led{width:8px;height:8px;background:var(--red);box-shadow:0 0 0 2px #4A1F21;}
+  .tb-right{margin-left:auto;color:var(--accent);}
+  .wrap{
+    max-width:560px;
+    margin:0 auto;
+    padding:26px 20px 0;
+  }
+  .hero{margin-bottom:28px;}
+
+  /* ===== 開機畫面 ===== */
+  .title-screen{
+    background:var(--ink);
+    color:var(--on-ink);
+    padding:16px 18px 14px;
+    margin:0 0 22px;
+    box-shadow:0 -4px 0 0 var(--mid),0 4px 0 0 var(--mid),-4px 0 0 0 var(--mid),4px 0 0 0 var(--mid);
+  }
+  .ts-top{font-family:var(--en);font-size:9px;color:var(--accent);letter-spacing:.1em;text-align:center;}
+  .blink{animation:blink 1s steps(1) infinite;}
+  @keyframes blink{50%{visibility:hidden;}}
+  .sign{display:flex;align-items:center;justify-content:center;gap:16px;margin:10px 0 6px;}
+  .sign-text{font-size:38px;line-height:1.2;letter-spacing:.08em;color:var(--on-ink);}
+  .ts-sub{font-family:var(--en);font-size:8px;color:var(--tone);text-align:center;letter-spacing:.1em;}
+
+  /* ===== 對話框 ===== */
+  .blurb{
+    position:relative;
+    background:var(--paper);
+    color:var(--ink);
+    padding:14px 16px 16px;
+    font-size:15px;
+    line-height:1.75;
+    box-shadow:0 -4px 0 0 var(--ink),0 4px 0 0 var(--ink),-4px 0 0 0 var(--ink),4px 0 0 0 var(--ink),
+               inset 0 0 0 3px var(--paper2);
+  }
+  .blurb::after{
+    content:"▼";
+    position:absolute;
+    right:10px;bottom:3px;
+    font-size:11px;
+    color:var(--red);
+    animation:blink 1s steps(1) infinite;
+  }
+  .blurb-tag{
+    display:inline-block;
+    background:var(--accent);
+    color:var(--ink);
+    font-size:13px;
+    padding:0 8px;
+    margin-right:8px;
+    box-shadow:0 -2px 0 0 var(--ink),0 2px 0 0 var(--ink),-2px 0 0 0 var(--ink),2px 0 0 0 var(--ink);
+  }
+
+  /* ===== 視窗卡片 ===== */
+  .card{
+    background:var(--paper);
+    padding:18px;
+    margin-bottom:30px;
+    box-shadow:0 -4px 0 0 var(--ink),0 4px 0 0 var(--ink),-4px 0 0 0 var(--ink),4px 0 0 0 var(--ink),
+               8px 10px 0 0 rgba(74,63,60,.14);
+  }
+  .card.ticket{background:var(--accent-soft);}
+  .card h2{
+    display:flex;
+    align-items:center;
     gap:10px;
-    margin-bottom:10px;
+    margin:-18px -18px 16px;
+    padding:10px 14px;
+    background:var(--ink);
+    color:var(--on-ink);
+    font-size:16px;
+    letter-spacing:.06em;
   }
-  .row > div{flex:1;}
-  label{
-    display:block;
-    font-size:12px;
-    color:var(--ink-soft);
-    margin-bottom:5px;
-  }
+  .card h2::before{content:"";width:8px;height:8px;background:var(--accent);flex-shrink:0;}
+  .card.ticket h2{background:var(--red-dark);color:var(--on-ink);}
+  .card.ticket h2::before{display:none;}
+
+  label{display:block;font-size:13px;color:var(--muted);margin-bottom:8px;}
+  .row{display:flex;gap:16px;margin-bottom:16px;}
+  .row > div{flex:1;min-width:0;}
   input, select{
+    --bc:var(--ink);
     width:100%;
-    height:42px;
+    height:44px;
     padding:0 12px;
-    border-radius:10px;
-    border:1px solid var(--card-border);
-    background:#FFFDF8;
-    font-family:'Inter',sans-serif;
-    font-size:14px;
+    border:none;
+    border-radius:0;
+    background:var(--field);
+    font-size:15px;
     color:var(--ink);
     appearance:none;
     -webkit-appearance:none;
+    box-shadow:0 -3px 0 0 var(--bc),0 3px 0 0 var(--bc),-3px 0 0 0 var(--bc),3px 0 0 0 var(--bc);
   }
+  input[type="date"]{text-align:left;}
+  input::-webkit-date-and-time-value{text-align:left;}
   select{
-    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%238B7355'/></svg>");
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' shape-rendering='crispEdges'><path d='M0 0h10v2H0zM2 2h6v2H2zM4 4h2v2H4z' fill='%234A3F3C'/></svg>");
     background-repeat:no-repeat;
     background-position:right 14px center;
-    padding-right:30px;
+    padding-right:34px;
   }
-  input:focus, select:focus{
-    outline:2px solid var(--yolk);
-    outline-offset:-1px;
-  }
-  button{
-    font-family:'Inter',sans-serif;
-    font-weight:600;
-    font-size:14px;
+  input:focus, select:focus{outline:none;--bc:var(--red);}
+
+  /* ===== 按鈕（立體像素） ===== */
+  .btn-primary, .btn-ghost, .btn-green{
     border:none;
-    border-radius:10px;
-    padding:11px 16px;
-    cursor:pointer;
-    transition:transform .08s ease;
+    border-radius:0;
+    height:48px;
+    padding:0 18px;
+    font-size:16px;
+    letter-spacing:.1em;
+    transition:none;
   }
-  button:active{transform:scale(0.97);}
   .btn-primary{
-    background:var(--yolk);
-    color:#fff;
-    width:100%;
+    background:var(--red);color:var(--field);width:100%;letter-spacing:.3em;
+    box-shadow:0 -3px 0 0 var(--ink),-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink),0 7px 0 0 var(--ink),
+               inset 3px 3px 0 0 rgba(255,255,255,.35),inset -3px -3px 0 0 rgba(0,0,0,.28);
   }
-  .btn-primary:hover{background:var(--yolk-deep);}
+  .btn-green{
+    background:var(--mid);color:var(--field);white-space:nowrap;
+    box-shadow:0 -3px 0 0 var(--ink),-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink),0 7px 0 0 var(--ink),
+               inset 3px 3px 0 0 rgba(255,255,255,.3),inset -3px -3px 0 0 rgba(0,0,0,.3);
+  }
   .btn-ghost{
-    background:transparent;
-    color:var(--ink-soft);
-    border:1px solid var(--card-border);
+    background:var(--paper2);color:var(--ink);width:100%;
+    box-shadow:0 -3px 0 0 var(--ink),-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink),0 7px 0 0 var(--ink),
+               inset 3px 3px 0 0 rgba(255,255,255,.6),inset -3px -3px 0 0 rgba(74,63,60,.18);
   }
-  .btn-sage{
-    background:var(--sage);
-    color:#fff;
+  .btn-primary:active,.btn-green:active,.btn-ghost:active{
+    transform:translateY(4px);
+    box-shadow:0 -3px 0 0 var(--ink),-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink),0 3px 0 0 var(--ink),
+               inset 3px 3px 0 0 rgba(0,0,0,.25);
   }
-  .person{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:14px 4px;
-    border-bottom:1px solid var(--line);
-    cursor:pointer;
-  }
-  .person:last-child{border-bottom:none;}
-  .person-name{
-    font-weight:600;
-    font-size:15px;
-  }
-  .person-sub{
-    font-size:12px;
-    color:var(--ink-soft);
-    margin-top:2px;
-  }
-  .badge{
-    font-size:13px;
-    font-weight:700;
-    padding:5px 10px;
-    border-radius:20px;
-  }
-  .badge-owed{background:var(--amber-bg); color:var(--amber-ink);}
-  .badge-clear{background:var(--sage-bg); color:var(--sage);}
-  .detail{
-    margin-top:8px;
-    padding-top:8px;
-    border-top:1px dashed var(--line);
-  }
-  .detail table{
-    width:100%;
-    border-collapse:collapse;
-    font-size:13px;
-    margin-bottom:12px;
-  }
-  .detail th{
-    text-align:left;
-    color:var(--ink-soft);
-    font-weight:500;
-    padding:6px 4px;
-    border-bottom:1px solid var(--line);
-  }
-  .detail td{
-    padding:6px 4px;
-    border-bottom:1px solid var(--line);
-  }
-  .del{
-    color:#B4886B;
-    cursor:pointer;
-    font-size:12px;
-    background:none;
-    border:none;
-    padding:2px 6px;
-  }
-  .cards-strip{
-    display:flex;
-    flex-wrap:wrap;
-    gap:6px;
-    margin-bottom:14px;
-  }
-  .egg-pill{
-    width:26px;height:26px;
-    border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-    font-size:12px;
-  }
-  .egg-full{background:var(--yolk); color:#fff;}
-  .egg-empty{background:var(--line); color:var(--ink-soft);}
-  .pay-row{
-    display:flex;
-    gap:8px;
-    align-items:flex-end;
-  }
-  .empty-state{
-    text-align:center;
-    padding:32px 12px;
-    color:var(--ink-soft);
-    font-size:14px;
-  }
-  .footer-note{
-    text-align:center;
-    font-size:12px;
-    color:var(--ink-soft);
-    margin-top:20px;
-    line-height:1.6;
-  }
-  .loading{
-    text-align:center;
-    padding:40px;
-    color:var(--ink-soft);
-  }
-  .egg-picker{
-    display:flex;
-    flex-wrap:wrap;
-    gap:8px;
-  }
+  .btn-primary:disabled{opacity:.6;}
+  .pay-row .btn-green{margin-bottom:0;}
+
+  /* ===== 蛋數選擇 ===== */
+  .egg-row{display:flex;gap:10px;padding:0 3px;}
   .egg-btn{
-    width:40px;
-    height:40px;
-    border-radius:10px;
-    border:1px solid var(--card-border);
-    background:#FFFDF8;
-    font-size:19px;
+    flex:1;
+    min-width:0;
+    height:48px;
+    border:none;
+    border-radius:0;
+    background:var(--field);
+    padding:0;
     display:flex;
     align-items:center;
     justify-content:center;
-    cursor:pointer;
-    padding:0;
-    transition:background .1s ease, border-color .1s ease, transform .08s ease;
+    box-shadow:0 -3px 0 0 var(--ink),0 3px 0 0 var(--ink),-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink);
   }
-  .egg-btn:active{transform:scale(0.94);}
-  .egg-btn.selected{
-    background:var(--yolk);
-    border-color:var(--yolk-deep);
-  }
-  .egg-picker-count{
-    margin-left:2px;
-    align-self:center;
-    font-size:13px;
-    color:var(--ink-soft);
-    font-weight:600;
-  }
-  .admin-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:10px;
-    margin-bottom:16px;
-  }
-  .admin-stat{
-    background:var(--amber-bg);
-    border-radius:12px;
-    padding:12px;
-  }
-  .admin-stat .num{
-    font-family:'Baloo 2',sans-serif;
-    font-size:20px;
-    font-weight:700;
-    color:var(--amber-ink);
-  }
-  .admin-stat .label{
-    font-size:12px;
-    color:var(--ink-soft);
-    margin-top:2px;
-  }
-  .admin-table{
-    width:100%;
-    border-collapse:collapse;
-    font-size:13px;
-  }
-  .admin-table th{
-    text-align:left;
-    color:var(--ink-soft);
-    font-weight:500;
-    padding:6px 4px;
-    border-bottom:1px solid var(--line);
-  }
-  .admin-table td{
-    padding:7px 4px;
-    border-bottom:1px solid var(--line);
-  }
-  .admin-table td.num-col, .admin-table th.num-col{
-    text-align:right;
-  }
+  .egg-btn .spr{opacity:.35;}
+  .egg-btn.selected{background:var(--ink);}
+  .egg-btn.selected .spr{opacity:1;}
+  .egg-btn:active{transform:translateY(2px);}
+  .egg-total{margin-top:16px;font-size:15px;}
+  .egg-total b{font-size:20px;margin-right:8px;}
+  .egg-total span{color:var(--muted);font-size:13px;margin-left:4px;}
+
+  /* ===== 今日訂單 ===== */
   .kitchen-row{
     display:flex;
     align-items:center;
-    gap:12px;
-    padding:10px 4px;
-    border-bottom:1px solid var(--line);
+    gap:16px;
+    padding:12px 3px;
+    border-bottom:3px dotted rgba(74,63,60,.35);
   }
   .kitchen-row:last-child{border-bottom:none;}
   .kitchen-check{
-    width:24px;height:24px;
-    border-radius:7px;
-    border:2px solid var(--yolk);
+    width:28px;height:28px;
+    background:var(--field);
     flex-shrink:0;
-    display:flex;align-items:center;justify-content:center;
     cursor:pointer;
-    background:#fff;
-    font-size:14px;
-    color:#fff;
+    box-shadow:0 -3px 0 0 var(--ink),0 3px 0 0 var(--ink),-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink);
   }
-  .kitchen-info{
-    flex:1;
-    font-size:14px;
-  }
-  .kitchen-info b{font-weight:700;}
+  .kitchen-check:active{background:var(--tone);}
+  .kitchen-info{flex:1;font-size:18px;}
   .kitchen-info span{
-    color:var(--ink-soft);
-    margin-left:6px;
-  }
-  .toast{
-    position:fixed;
-    top:16px;
-    left:50%;
-    transform:translateX(-50%) translateY(-20px);
+    margin-left:10px;
     background:var(--ink);
-    color:#fff;
-    padding:12px 20px;
-    border-radius:12px;
-    font-size:14px;
-    font-weight:600;
-    box-shadow:0 8px 24px rgba(61,43,31,0.25);
-    opacity:0;
-    pointer-events:none;
-    transition:opacity .25s ease, transform .25s ease;
-    z-index:1000;
-    white-space:nowrap;
+    color:var(--accent);
+    font-size:15px;
+    padding:2px 9px;
   }
-  .toast.show{
-    opacity:1;
-    transform:translateX(-50%) translateY(0);
+  .card.ticket h2 .spr{margin-right:2px;}
+
+  /* ===== 吃蛋概況 ===== */
+  .pblock{
+    background:var(--field);
+    margin:0 3px 22px;
+    box-shadow:0 -3px 0 0 var(--ink),0 3px 0 0 var(--ink),-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink);
   }
-  .row-actions{
-    display:flex;
-    gap:4px;
-  }
-  .edit-btn{
-    color:var(--sage);
+  .pblock.open{box-shadow:0 -3px 0 0 var(--ink),0 3px 0 0 var(--ink),-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink),6px 8px 0 0 rgba(74,63,60,.14);}
+  .phead{
+    display:grid;
+    grid-template-columns:40px 1fr auto 14px;
+    gap:14px;
+    align-items:center;
+    padding:14px 14px 14px 16px;
     cursor:pointer;
-    font-size:12px;
+  }
+  .avatar{
+    width:40px;height:40px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:22px;
+    color:var(--ink);
+    box-shadow:0 -3px 0 0 var(--ink),0 3px 0 0 var(--ink),-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink);
+  }
+  .pname{font-size:18px;line-height:1.2;display:flex;align-items:center;gap:8px;}
+  .lv{
+    font-family:var(--en);
+    font-size:8px;
+    background:var(--ink);
+    color:var(--accent);
+    padding:3px 5px 2px;
+  }
+  .nw{white-space:nowrap;}
+  .pmeta{font-size:12.5px;color:var(--muted);margin-top:3px;}
+  .seg-wrap{display:flex;align-items:center;gap:8px;margin-top:8px;}
+  .seg-row{display:flex;gap:2px;flex:1;max-width:130px;}
+  .seg-n{font-family:var(--en);font-size:8px;color:var(--muted);}
+  .seg{flex:1;height:8px;background:var(--paper2);}
+  .seg.on{background:var(--mid);}
+  .chev{font-size:11px;color:var(--ink);}
+  .stamp{
+    font-size:13px;
+    padding:3px 9px;
+    white-space:nowrap;
+    margin:2px;
+  }
+  .stamp-owed{color:var(--red-dark);background:var(--red-soft);box-shadow:0 -2px 0 0 var(--red-dark),0 2px 0 0 var(--red-dark),-2px 0 0 0 var(--red-dark),2px 0 0 0 var(--red-dark);}
+  .stamp-clear{color:var(--mid);background:var(--paper2);box-shadow:0 -2px 0 0 var(--mid),0 2px 0 0 var(--mid),-2px 0 0 0 var(--mid),2px 0 0 0 var(--mid);}
+  .stamp-credit{color:var(--blue);background:var(--blue-soft);box-shadow:0 -2px 0 0 var(--blue),0 2px 0 0 var(--blue),-2px 0 0 0 var(--blue),2px 0 0 0 var(--blue);}
+
+  .pdetail{
+    border-top:4px dotted var(--ink);
+    background:var(--paper);
+    padding:16px 16px 18px;
+  }
+  .sumgrid{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:14px;margin:0 3px 20px;}
+  .sumbox{
+    background:var(--field);
+    padding:8px 10px;
+    box-shadow:0 -2px 0 0 var(--ink),0 2px 0 0 var(--ink),-2px 0 0 0 var(--ink),2px 0 0 0 var(--ink);
+  }
+  .sumbox .l{font-size:11.5px;color:var(--muted);}
+  .sumbox .v{font-size:18px;margin-top:2px;}
+  .sumbox.owed{background:var(--red-soft);box-shadow:0 -2px 0 0 var(--red-dark),0 2px 0 0 var(--red-dark),-2px 0 0 0 var(--red-dark),2px 0 0 0 var(--red-dark);}
+  .sumbox.owed .v{color:var(--red-dark);}
+  .sumbox.clear{background:var(--paper2);}
+  .sumbox.clear .v{color:var(--mid);}
+  .sumbox.credit{background:var(--blue-soft);box-shadow:0 -2px 0 0 var(--blue),0 2px 0 0 var(--blue),-2px 0 0 0 var(--blue),2px 0 0 0 var(--blue);}
+  .sumbox.credit .v{color:var(--blue);}
+
+  .pay-row{display:flex;gap:16px;align-items:flex-end;margin:0 3px 14px;}
+  .pay-row > div{flex:1;min-width:0;}
+
+  .sub-h{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:15px;
+    margin:22px 0 4px;
+  }
+  .sub-h::before{content:"▶";color:var(--red);font-size:11px;margin-right:6px;}
+  .sub-h span{flex:1;}
+  .sub-h small{color:var(--muted);font-size:12px;}
+
+  .rec{
+    display:grid;
+    grid-template-columns:46px 1fr auto auto;
+    gap:6px;
+    align-items:center;
+    padding:10px 0;
+    border-bottom:3px dotted rgba(74,63,60,.25);
+  }
+  .rec:last-child{border-bottom:none;}
+  .rec-date{line-height:1.3;}
+  .rec-date b{display:block;font-size:15px;}
+  .rec-date span{display:block;font-size:11.5px;color:var(--muted);}
+  .rec-date.is-today b{color:var(--red);}
+  .rec-main{font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .rec-main b{display:flex;align-items:center;gap:4px;}
+  .chip{
+    background:var(--accent);
+    font-size:11.5px;
+    padding:0 6px;
+    white-space:nowrap;
+    box-shadow:0 -2px 0 0 var(--ink),0 2px 0 0 var(--ink),-2px 0 0 0 var(--ink),2px 0 0 0 var(--ink);
+    margin:2px;
+  }
+  .rec-amt{text-align:right;line-height:1.3;}
+  .rec-amt b{display:block;font-size:15px;}
+  .rec-amt span{display:block;font-size:11px;color:var(--muted);}
+  .rec-actions{display:flex;}
+  .lnk{
     background:none;
     border:none;
-    padding:2px 6px;
-  }
-  .edit-row td{
-    padding-top:8px;
-    padding-bottom:8px;
-  }
-  .edit-row-inner{
-    display:flex;
-    flex-wrap:wrap;
-    align-items:center;
-    gap:8px;
-  }
-  .edit-field{
-    min-width:0;
-  }
-  .edit-field-date{
-    flex:1 1 150px;
-  }
-  .edit-field-count{
-    flex:0 0 64px;
-  }
-  .edit-row input{
-    height:34px;
     font-size:13px;
-    width:100%;
-    padding-left:8px;
-    padding-right:8px;
+    padding:8px 6px;
+    color:var(--muted);
   }
-  .edit-row .row-actions{
-    flex:0 0 auto;
-    margin-left:auto;
+  .lnk-ok{color:var(--mid);text-decoration:underline;}
+  .lnk-del{color:var(--red);text-decoration:underline;}
+  .rec-edit{padding:12px 3px;border-bottom:3px dotted rgba(74,63,60,.25);}
+  .edit-row-inner{display:flex;flex-wrap:wrap;align-items:center;gap:14px;}
+  .edit-field{min-width:0;}
+  .edit-field-date{flex:1 1 150px;}
+  .edit-field-count{flex:0 0 72px;}
+  .rec-edit input{height:38px;font-size:14px;padding:0 8px;}
+  .row-actions{display:flex;margin-left:auto;}
+
+  .month-h{
+    display:flex;
+    justify-content:space-between;
+    font-size:13px;
+    background:var(--accent);
+    padding:6px 10px;
+    margin:18px 3px 2px;
+    box-shadow:0 -2px 0 0 var(--ink),0 2px 0 0 var(--ink),-2px 0 0 0 var(--ink),2px 0 0 0 var(--ink);
+  }
+  .toggle-btn{
+    width:calc(100% - 6px);
+    margin:12px 3px 4px;
+    background:var(--field);
+    border:none;
+    padding:10px;
+    font-size:14px;
+    color:var(--ink);
+    box-shadow:0 -2px 0 0 var(--ink),0 2px 0 0 var(--ink),-2px 0 0 0 var(--ink),2px 0 0 0 var(--ink);
+  }
+  .toggle-btn:active{background:var(--paper2);}
+  .payrow{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:8px 0;
+    border-bottom:3px dotted rgba(74,63,60,.25);
+    font-size:15px;
+  }
+  .payrow:last-child{border-bottom:none;}
+  .payrow .d{color:var(--muted);font-size:13px;min-width:46px;}
+  .payrow b{flex:1;}
+
+  .empty-state{text-align:center;padding:28px 12px;color:var(--muted);font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;}
+
+  /* ===== 蛋蛋明細表 ===== */
+  .admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 3px 20px;}
+  .stat{
+    background:var(--field);
+    padding:12px 12px 10px;
+    box-shadow:0 -3px 0 0 var(--ink),0 3px 0 0 var(--ink),-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink);
+  }
+  .stat.hot{background:var(--accent-soft);}
+  .stat.warn{background:var(--red-soft);}
+  .stat .num{font-family:var(--en);font-size:15px;line-height:1.5;word-break:break-all;}
+  .stat .num small{font-family:var(--px);font-size:13px;}
+  .stat.warn .num{color:var(--red-dark);}
+  .stat .label{font-size:12.5px;color:var(--muted);margin-top:4px;}
+  .table-scroll{
+    overflow-x:auto;
+    margin:20px 3px 6px;
+    box-shadow:0 -3px 0 0 var(--ink),0 3px 0 0 var(--ink),-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink);
+  }
+  .admin-table{width:100%;border-collapse:collapse;font-size:13px;background:var(--field);}
+  .admin-table th{
+    background:var(--ink);
+    color:var(--on-ink);
+    padding:9px 6px;
+    text-align:left;
+    white-space:nowrap;
+  }
+  .admin-table td{padding:8px 6px;border-top:2px dotted rgba(74,63,60,.3);white-space:nowrap;}
+  .admin-table tbody tr:first-child td{border-top:none;}
+  .admin-table .n{text-align:right;}
+  .admin-table .due{color:var(--red-dark);}
+  .admin-table tfoot td{background:var(--accent);border-top:3px solid var(--ink);}
+
+  /* ===== 母雞孵蛋 + 頁尾 ===== */
+  .scene{
+    position:relative;
+    display:flex;
+    justify-content:center;
+    margin-top:34px;
+    height:170px;
+    align-items:flex-end;
+  }
+  .hen{animation:bob 1.6s steps(1) infinite;margin-bottom:-4px;position:relative;z-index:2;}
+  @keyframes bob{0%{transform:translateY(0);}50%{transform:translateY(5px);}}
+  .hearts{position:absolute;left:calc(50% - 68px);top:12px;width:60px;height:50px;pointer-events:none;}
+  .hearts .h{position:absolute;opacity:0;}
+  .hearts .h1{left:4px;bottom:4px;animation:rise 2.4s steps(6) infinite;}
+  .hearts .h2{left:34px;bottom:0;animation:rise 2.4s steps(6) infinite 1.2s;}
+  @keyframes rise{0%{transform:translateY(0);opacity:1;}100%{transform:translateY(-36px);opacity:0;}}
+  .grass{
+    position:absolute;
+    left:-20px;right:-20px;bottom:-12px;
+    height:16px;
+    background:conic-gradient(var(--ink) 25%,transparent 0 50%,var(--ink) 0 75%,transparent 0) 0 0/8px 8px;
+    border-top:4px solid var(--ink);
+    z-index:1;
+  }
+  .footer-note{
+    background:var(--ink);
+    color:var(--on-ink);
+    margin:12px -20px 0;
+    padding:28px 22px calc(36px + env(safe-area-inset-bottom,0px));
+    font-size:14px;
+    line-height:1.9;
+    text-align:center;
+  }
+  .footer-note .fn{font-size:12.5px;opacity:.8;}
+  .footer-note .spr{display:inline-block;vertical-align:middle;margin-left:4px;}
+  .loading{text-align:center;padding:40px;color:var(--ink);}
+
+  .toast{
+    position:fixed;
+    top:calc(16px + env(safe-area-inset-top,0px));
+    left:50%;
+    transform:translateX(-50%) translateY(-24px);
+    background:var(--ink);
+    color:var(--on-ink);
+    padding:12px 18px;
+    font-size:15px;
+    box-shadow:0 -3px 0 0 var(--tone),0 3px 0 0 var(--tone),-3px 0 0 0 var(--tone),3px 0 0 0 var(--tone);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .2s steps(3), transform .2s steps(3);
+    z-index:1000;
+    max-width:calc(100vw - 40px);
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    .blink,.hen,.hearts .h,.blurb::after{animation:none;}
+    .hearts .h{opacity:1;}
   }
 </style>
 </head>
 <body>
+<div class="topbar"><span class="led"></span><span>BATTERY</span><span class="tb-right">© 2026 EGG CLUB</span></div>
 <div class="wrap">
-  <header>
-    <h1>🥚 休蛋幾勒</h1>
-    <p>早安我的朋，恭喜您今天又選擇了健康(*≧ω≦)</p>
+  <!--PREVIEW_BANNER-->
+  <header class="hero">
+    <div class="title-screen">
+      <div class="ts-top"><span class="blink">★ PRESS START ★</span></div>
+      <h1 class="sign"><span id="sign-egg"></span><span class="sign-text">休蛋幾勒</span></h1>
+    </div>
+    <div class="blurb" id="blurb"></div>
   </header>
 
   <div id="loading" class="loading">讀取中…</div>
-
   <div id="toast" class="toast"></div>
 
   <div id="app" style="display:none;">
-    <div class="card" id="kitchen-card" style="display:none;">
-      <h2>🐤今日訂單</h2>
+    <div class="card ticket" id="kitchen-card" style="display:none;">
+      <h2><span id="kitchen-chick"></span>今日訂單</h2>
       <div id="kitchen-list"></div>
     </div>
 
     <div class="card">
       <h2>今天想吃幾顆蛋？</h2>
-      <div class="row">
-        <div>
-          <label>姓名</label>
-          <select id="in-name">
-            <option value="" disabled selected>選擇姓名</option>
-          </select>
-        </div>
-        <div>
-          <label>日期</label>
-          <input id="in-date" type="date">
-        </div>
+      <div style="margin-bottom:18px;">
+        <label>姓名</label>
+        <select id="in-name">
+          <option value="" disabled selected>選擇姓名</option>
+        </select>
       </div>
-      <div class="row">
-        <div>
-          <label>顆數</label>
-          <div id="egg-picker" class="egg-picker"></div>
-        </div>
+      <div style="margin-bottom:22px;">
+        <label>顆數</label>
+        <div id="egg-picker"></div>
       </div>
-      <button class="btn-primary" onclick="addRecord()">新增紀錄</button>
+      <button class="btn-primary" id="submit-btn" onclick="addRecord()">新增紀錄</button>
     </div>
 
     <div class="card" id="list-card">
@@ -431,124 +544,278 @@
     <div class="card" id="admin-card">
       <h2>蛋蛋明細表</h2>
       <div id="admin-dashboard"></div>
-      <button class="btn-ghost" style="width:100%; margin-top:4px;" onclick="toggleAdminDetail()" id="admin-toggle-btn">查看成員明細 ▾</button>
-      <div id="admin-detail" style="display:none; margin-top:12px;"></div>
+      <button class="btn-ghost" onclick="toggleAdminDetail()" id="admin-toggle-btn">查看成員明細 ▾</button>
+      <div id="admin-detail" style="display:none;"></div>
     </div>
 
-    <div class="footer-note">本良心商店使用動福蛋，蛋蛋每顆 12 元・每 10 顆累積一張，再請記得匯款給買蛋員🐤感恩讚嘆</div>
+    <div class="scene">
+      <div class="hearts" id="hearts"></div>
+      <div class="hen" id="hen"></div>
+      <div class="grass"></div>
+    </div>
+    <div class="footer-note">本良心商店使用動福蛋蛋，每顆 13 元，請記得使用友感帳戶轉帳給團主 JC <span id="foot-heart"></span><br><span class="fn">（註：12/28 以前的訂單仍以 12 元計）</span></div>
   </div>
 </div>
 
 <script>
 const MEMBERS = ["Avis","Cece","Dolphin","JC","Livia","Salie","Sandra","Sean","Sharon","Una","YT"];
 const MAX_EGG_PICK = 7;
+
+// 蛋價時間表：日期 >= from 的訂單，用該筆價格計算（含當日）
+const PRICE_SCHEDULE = [
+  { from: "1900-01-01", price: 12 },
+  { from: "2026-12-28", price: 13 }
+];
+
+const AVATAR_COLORS = ['#B3CAD3','#E3C3BB','#D9D0B8','#9DB9C4','#E8D8C0','#C9D6D9'];
+const WD = ["日","一","二","三","四","五","六"];
+
+// 每天依日期固定輪播一則（同一天所有人看到的是同一則）
+const BLURBS = [
+  { t:"冷知識", s:"熟蛋還是生蛋？放桌上轉一轉：轉得又穩又久的是熟蛋，搖搖晃晃的是生蛋。" },
+  { t:"冷知識", s:"水煮蛋的蛋黃外圈變灰綠色，是煮太久了，不影響食用，只是賣相差一點。" },
+  { t:"冷知識", s:"蛋殼上有數千個肉眼看不到的小氣孔，所以蛋別跟味道重的東西放在一起。" },
+  { t:"冷知識", s:"一顆大雞蛋大約有 6 公克蛋白質，早餐吃一顆，先補一小口力氣。" },
+  { t:"冷知識", s:"蛋黃顏色的深淺跟母雞吃的飼料有關，不代表比較營養喔。" },
+  { t:"冷知識", s:"蛋的鈍頭那端有個小氣室，放越久越大，所以放久的蛋丟進水裡會慢慢立起來。" },
+  { t:"冷知識", s:"母雞大約每 24 到 26 小時才下一顆蛋，每一顆都是雞媽媽的心意。" },
+  { t:"冷知識", s:"溫泉蛋不是用溫泉煮的，是在約 65 到 70 度的水裡慢慢泡，蛋黃會比蛋白先定型。" },
+  { t:"冷知識", s:"煮好的蛋馬上泡冰水，一般認為蛋殼會比較好剝。" },
+  { t:"冷知識", s:"白殼蛋和棕殼蛋營養差不多，殼的顏色是母雞品種決定的。" },
+  { t:"冷知識", s:"皮蛋是靠強鹼讓蛋白質凝固、變成琥珀色，傳統做法要泡上好幾週。" },
+  { t:"冷知識", s:"蛋白打發後可以膨脹成原本體積的好幾倍，蛋白霜跟舒芙蕾就是這樣來的。" },
+  { t:"冷知識", s:"蛋黃含有膽鹼，是身體需要的營養素之一。" },
+  { t:"冷笑話", s:"蛋黃對蛋白說：「你是我的白月光。」蛋白：「對啊，我一直都圍繞著你。」" },
+  { t:"冷笑話", s:"荷包蛋去相親，對方說：「我們不太熟。」荷包蛋：「沒關係，我本來就是半熟的。」" },
+  { t:"冷笑話", s:"壞蛋要怎麼變好蛋？加點蔥，煎成蔥蛋，就是一道好菜。" },
+  { t:"冷笑話", s:"為什麼蛋不敢講祕密？因為怕被敲出來。" },
+  { t:"冷笑話", s:"蛋為什麼不用買保險？因為他已經有「蛋保」了。" },
+  { t:"冷笑話", s:"煎蛋嫌水煮蛋太悶，水煮蛋說：「我只是比較內斂，心都在裡面。」" },
+  { t:"紅茶箴言", s:"紅茶半糖，人生全蛋，今天也要好好吃早餐。" },
+  { t:"紅茶箴言", s:"老闆娘說：吃飽，再煩惱。" },
+  { t:"紅茶箴言", s:"人生就像蛋餅，要加蛋才完整，記得多愛自己一點。" },
+  { t:"紅茶箴言", s:"再忙也要喝口水、吃顆蛋，身體才不會跟你鬧脾氣。" },
+  { t:"紅茶箴言", s:"蛋剝得有點醜也沒關係，一樣好吃。" },
+  { t:"紅茶箴言", s:"溫馨提醒：吃完蛋，記得轉帳給團主，蛋蛋才有明天。" },
+  { t:"紅茶箴言", s:"好好吃一顆蛋，是對今天最基本的溫柔。" },
+  { t:"紅茶箴言", s:"煮蛋人今天也在默默守護大家的蛋白質。" },
+  { t:"紅茶箴言", s:"紅茶可以續杯，時間不行，所以先把蛋吃了吧。" },
+  { t:"紅茶箴言", s:"早餐不是一天的開始，是你對自己說「今天也要加油」的方式。" },
+  { t:"紅茶箴言", s:"今天的煩惱先放一邊，先吃顆蛋，再來想辦法。" }
+];
+const BLURB_ICON = { "冷知識":"🥚", "冷笑話":"🤣", "紅茶箴言":"☕" };
+
 let ledger = { records: [], payments: [] };
 let expanded = null;
 let pickedCount = 1;
 let adminDetailOpen = false;
 let editingIdx = null;
+const historyOpen = {};
+const paymentsOpen = {};
+let saving = false;
 
-function fmtMoney(n){ return "$" + n.toLocaleString(); }
+const $ = id => document.getElementById(id);
+
+/* ================= 像素圖 ================= */
+const SPR = {"EGG": ["...oooo...", "..owwwwo..", ".owhhwwwo.", ".owhwwwwo.", "owwhwwwwwo", "owwhwwwwso", "owwwwwwwso", "owwwwwwsso", "owwwwwssso", ".owwwwsso.", "..owwsso..", "...oooo..."], "CHICK": ["......oo......", "....ooeeoo....", "...oeeeeeeo...", "..oeeeeeeeeo..", ".oeeeeeeeeeeo.", ".oeeeeeeeeeeo.", "oeffekeeekffeo", "offffeeeeffffo", "offffeyyeffffo", ".offeeeeeeffo.", "..oeeeeeeeeo..", "...oeeeeeeo...", "...oyyooyyo..."], "HEN": ["........o.o..................", ".......oRoro.................", "......oRrrRo............oo...", "......oRaaaao..........oaao..", ".....oyyakalao........oaaao..", "......oyaalaaao......oaaalo..", "......orRaaalaaooooooaaaalo..", "......oRraaaaaaaaaaaaaaaalao.", ".......ocaaaaaaaaaaaaaaaaaao.", ".......ocaaaaaaaaaaaaaaaaaco.", ".......ocaaacaaaaaaaaaaaaaco.", ".......ocaaacaaaaaaaaaaaaaco.", ".......ollaacaaaaaaaaaaaaao..", "...oo..oalaaaclaaaaaccaaao...", "..oooo.oaaaaddbbdbbbdbbaco...", ".oowwoooodbdbbbddbbdbbbdbboo.", "oowhwwobbbdbdbdbbbddbbdbbbdbo", "oowwwsobddbbbdbdbdbbbddbbdbbo", "oowwssobdbbddbbbdbdbdbbbddbbo", ".oossooobbbdbbddbbbdbdbdbbbo.", "..oooo..ooobbbdbbddbbbdbooo..", "...oo......ooooooooooooo....."], "HEART": [".rr.rr.", "rwrrrrr", "rrrrrrr", ".rrrrr.", "..rrr..", "...r..."]};
+const PAL = { o:'#4A3F3C', w:'#FBF8EE', h:'#FFFFFF', s:'#B3CAD3', r:'#B04E4E', R:'#9A4040', y:'#C99A45', k:'#4A3F3C', b:'#C4B28E', d:'#9A8660', e:'#E3C77A', f:'#CFAE5C', a:'#ECDDB6', c:'#D0C090', l:'#E0C888' };
+SPR.HEART_W = SPR.HEART.map(r => r.replace(/w/g,'#').replace(/r/g,'w').replace(/#/g,'h'));
+function sprite(grid, scale){
+  const h = grid.length, w = grid[0].length;
+  let rects = '';
+  for(let y=0; y<h; y++){
+    let x = 0;
+    while(x < w){
+      const c = grid[y][x];
+      if(c === '.'){ x++; continue; }
+      let x2 = x;
+      while(x2 + 1 < w && grid[y][x2+1] === c) x2++;
+      rects += `<rect x="${x}" y="${y}" width="${x2-x+1}" height="1" fill="${PAL[c]}"/>`;
+      x = x2 + 1;
+    }
+  }
+  return `<svg class="spr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w*scale}" height="${h*scale}" shape-rendering="crispEdges" aria-hidden="true">${rects}</svg>`;
+}
+function initSprites(){
+  $('sign-egg').innerHTML = sprite(SPR.EGG, 4);
+  $('kitchen-chick').innerHTML = sprite(SPR.CHICK, 2);
+  $('hen').innerHTML = sprite(SPR.HEN, 5);
+  $('hearts').innerHTML = `<span class="h h1">${sprite(SPR.HEART,3)}</span><span class="h h2">${sprite(SPR.HEART,3)}</span>`;
+  $('foot-heart').innerHTML = sprite(SPR.HEART_W, 2);
+}
+
+/* ================= 工具 ================= */
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+}
+function escapeAttr(s){ return escapeHtml(s); }
+function cssSafe(s){ return String(s).replace(/[^a-zA-Z0-9]/g,'_'); }
+function fmtMoney(n){ return "$" + Number(n).toLocaleString(); }
 function todayStr(){
   const d = new Date();
   return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,'0') + "-" + String(d.getDate()).padStart(2,'0');
 }
+function parseYMD(s){
+  const [y,m,d] = String(s).split('-').map(Number);
+  return { y, m, d };
+}
+function priceFor(date){
+  let p = PRICE_SCHEDULE[0].price;
+  for(const s of PRICE_SCHEDULE){ if(date >= s.from) p = s.price; }
+  return p;
+}
+function recCost(r){ return r.count * priceFor(r.date); }
+function shortDate(s){
+  const { y, m, d } = parseYMD(s);
+  const cy = Number(todayStr().slice(0,4));
+  return (y !== cy ? y + '/' : '') + m + '/' + d;
+}
 function showToast(msg){
-  const el = document.getElementById('toast');
+  const el = $('toast');
   el.textContent = msg;
   el.classList.add('show');
   clearTimeout(showToast._t);
-  showToast._t = setTimeout(()=> el.classList.remove('show'), 2500);
+  showToast._t = setTimeout(()=> el.classList.remove('show'), 2600);
 }
 
-// ===== 儲存設定：請到 jsonbin.io 免費申請後，把下面兩個值換掉 =====
+/* ================= 每日冷知識 / 笑話 ================= */
+function renderBlurb(){
+  const { y, m, d } = parseYMD(todayStr());
+  const days = Math.floor(Date.UTC(y, m-1, d) / 86400000);
+  const stride = [7,11,13,17].find(p => BLURBS.length % p !== 0) || 1;
+  const item = BLURBS[(days * stride + 5) % BLURBS.length];
+  $('blurb').innerHTML =
+    `<span class="blurb-tag">今日${escapeHtml(item.t)}</span>${escapeHtml(item.s)}`;
+}
+
+/* ================= 儲存層（jsonbin.io） ================= */
+/*STORAGE_START*/
+// ===== 儲存設定（與之前相同的資料庫，舊資料都在這裡） =====
 const JSONBIN_BIN_ID = "6a96fc7eda38895dfe2bcd4b";
 const JSONBIN_API_KEY = "$2a$10$2rkVnWf1nm62/B9KeH9CY.nGK7AyTbUzl4ZInVAtPrzJ9jfsbvtbi";
 const JSONBIN_URL = `https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`;
-// ================================================================
+// ===========================================================
+
+function normalizeLedger(l){
+  l = (l && typeof l === 'object') ? l : {};
+  if(!Array.isArray(l.records)) l.records = [];
+  if(!Array.isArray(l.payments)) l.payments = [];
+  return l;
+}
+async function fetchLatest(){
+  const res = await fetch(`${JSONBIN_URL}/latest`, {
+    headers: { "X-Master-Key": JSONBIN_API_KEY }
+  });
+  if(!res.ok) throw new Error("讀取失敗");
+  const data = await res.json();
+  return normalizeLedger(data.record);
+}
+async function pushLedger(l){
+  const res = await fetch(JSONBIN_URL, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      "X-Master-Key": JSONBIN_API_KEY
+    },
+    body: JSON.stringify(l)
+  });
+  if(!res.ok) throw new Error("儲存失敗");
+}
+/*STORAGE_END*/
+
+// 每次寫入前先抓最新資料、套用變更、再寫回，避免多人同時使用時互相覆蓋
+async function mutate(fn){
+  if(saving){ showToast('處理中，請稍候…'); return false; }
+  saving = true;
+  try{
+    let base;
+    try{
+      base = await fetchLatest();
+    }catch(e){
+      console.error(e);
+      alert('目前連不上資料庫，請稍後再試一次');
+      return false;
+    }
+    const result = fn(base);
+    if(result === false){
+      ledger = base;
+      return false;
+    }
+    await pushLedger(base);
+    ledger = base;
+    return true;
+  }catch(e){
+    console.error(e);
+    alert('儲存失敗，請檢查網路連線後再試一次');
+    return false;
+  }finally{
+    saving = false;
+  }
+}
 
 async function loadLedger(){
   try{
-    const res = await fetch(`${JSONBIN_URL}/latest`, {
-      headers: { "X-Master-Key": JSONBIN_API_KEY }
-    });
-    if(!res.ok) throw new Error("讀取失敗");
-    const data = await res.json();
-    ledger = data.record || { records: [], payments: [] };
-    if(!ledger.records) ledger.records = [];
-    if(!ledger.payments) ledger.payments = [];
+    ledger = await fetchLatest();
   }catch(e){
     console.error(e);
-    document.getElementById('loading').innerHTML = '讀取失敗，請確認網路連線，或聯絡買蛋員確認設定';
+    $('loading').innerHTML = '讀取失敗，請確認網路連線，或聯絡團主確認設定';
     return;
   }
-  document.getElementById('loading').style.display='none';
-  document.getElementById('app').style.display='block';
-  document.getElementById('in-date').value = todayStr();
+  $('loading').style.display = 'none';
+  $('app').style.display = 'block';
 
-  const nameSelect = document.getElementById('in-name');
-  nameSelect.innerHTML = '<option value="" disabled selected>選擇姓名</option>' +
+  $('in-name').innerHTML = '<option value="" disabled selected>選擇姓名</option>' +
     MEMBERS.map(n=>`<option value="${escapeAttr(n)}">${escapeHtml(n)}</option>`).join('');
 
   renderEggPicker();
-  render();
+  renderAll();
 }
 
+/* ================= 訂蛋表單 ================= */
 function renderEggPicker(){
-  const el = document.getElementById('egg-picker');
-  let html = '';
+  let btns = '';
   for(let i=1;i<=MAX_EGG_PICK;i++){
-    html += `<button type="button" class="egg-btn ${i<=pickedCount?'selected':''}" onclick="setPickedCount(${i})">🥚</button>`;
+    btns += `<button type="button" class="egg-btn ${i<=pickedCount?'selected':''}" onclick="setPickedCount(${i})">${sprite(SPR.EGG,2)}</button>`;
   }
-  html += `<span class="egg-picker-count">${pickedCount} 顆</span>`;
-  el.innerHTML = html;
+  $('egg-picker').innerHTML = `<div class="egg-row">${btns}</div>`;
 }
-
 function setPickedCount(n){
   pickedCount = n;
   renderEggPicker();
 }
 
-async function saveLedger(){
-  try{
-    const res = await fetch(JSONBIN_URL, {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json",
-        "X-Master-Key": JSONBIN_API_KEY
-      },
-      body: JSON.stringify(ledger)
-    });
-    if(!res.ok) throw new Error("儲存失敗");
-  }catch(e){
-    console.error(e);
-    alert("儲存失敗，請檢查網路連線後再試一次");
+async function addRecord(){
+  const name = $('in-name').value;
+  const date = todayStr();   // 訂單日期自動帶入今天（要改日期可到「吃蛋概況」編輯）
+  const count = pickedCount;
+
+  if(!name){ alert('請選擇姓名'); return; }
+  if(!count || count < 1){ alert('請選擇顆數'); return; }
+
+  const btn = $('submit-btn');
+  const oldText = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = '送出中…';
+
+  const rec = { name, date, count, fulfilled: false };
+  const ok = await mutate(l => { l.records.push(rec); });
+
+  btn.disabled = false;
+  btn.textContent = oldText;
+
+  if(ok){
+    $('in-name').value = '';
+    pickedCount = 1;
+    renderEggPicker();
+    renderAll();
+    showToast(`★ 已送出！${name} 的 ${count} 顆蛋，煮蛋人收到了！`);
   }
 }
 
-function getPeopleSummary(){
-  const names = {};
-  ledger.records.forEach(r=>{
-    if(!names[r.name]) names[r.name] = 0;
-    names[r.name] += r.count;
-  });
-  const paid = {};
-  ledger.payments.forEach(p=>{
-    if(!paid[p.name]) paid[p.name] = 0;
-    paid[p.name] += p.amount;
-  });
-  return Object.keys(names).map(name=>{
-    const totalEggs = names[name];
-    const totalCost = totalEggs * 12;
-    const totalPaid = paid[name] || 0;
-    const balance = totalCost - totalPaid;
-    return { name, totalEggs, totalCost, totalPaid, balance };
-  }).sort((a,b)=> b.balance - a.balance || a.name.localeCompare(b.name));
-}
-
+/* ================= 今日訂單（煮蛋人） ================= */
 function renderKitchen(){
-  const card = document.getElementById('kitchen-card');
-  const listEl = document.getElementById('kitchen-list');
+  const card = $('kitchen-card');
+  const listEl = $('kitchen-list');
   const today = todayStr();
 
   const pendingByName = {};
@@ -565,259 +832,328 @@ function renderKitchen(){
   }
   card.style.display = 'block';
 
-  const totalEggs = names.reduce((s,n)=> s + pendingByName[n], 0);
-
   listEl.innerHTML = names.map(name=>`
-      <div class="kitchen-row">
-        <div class="kitchen-check" onclick="markFulfilled('${escapeAttr(name)}')"></div>
-        <div class="kitchen-info"><b>${escapeHtml(name)}</b><span>${pendingByName[name]} 顆</span></div>
-      </div>`).join('');
+    <div class="kitchen-row">
+      <div class="kitchen-check" data-name="${escapeAttr(name)}" onclick="markFulfilled(this.dataset.name)"></div>
+      <div class="kitchen-info"><b>${escapeHtml(name)}</b><span>${pendingByName[name]} 顆</span></div>
+    </div>`).join('');
 }
 
 async function markFulfilled(name){
   const today = todayStr();
-  ledger.records.forEach(r=>{
-    if(r.name===name && r.date===today && r.fulfilled===false){
-      r.fulfilled = true;
-    }
+  const ok = await mutate(l=>{
+    l.records.forEach(r=>{
+      if(r.name === name && r.date === today && r.fulfilled === false){
+        r.fulfilled = true;
+      }
+    });
   });
-  await saveLedger();
-  render();
+  renderAll();
+  if(ok) showToast(`★ ${name} 的蛋已交出`);
 }
 
-function renderAdminSummary(){
-  const dashEl = document.getElementById('admin-dashboard');
-  const detailEl = document.getElementById('admin-detail');
-  if(!dashEl || !detailEl) return;
-
-  const today = todayStr();
-  const todayEggs = ledger.records.filter(r=>r.date===today).reduce((s,r)=>s+r.count,0);
-  const allEggs = ledger.records.reduce((s,r)=>s+r.count,0);
-  const allRevenue = allEggs * 12;
-  const allPaid = ledger.payments.reduce((s,p)=>s+p.amount,0);
-  const outstanding = allRevenue - allPaid;
-
-  dashEl.innerHTML = `
-    <div class="admin-grid">
-      <div class="admin-stat">
-        <div class="num">${todayEggs} 顆</div>
-        <div class="label">今日訂購</div>
-      </div>
-      <div class="admin-stat">
-        <div class="num">${allEggs} 顆</div>
-        <div class="label">累計訂購</div>
-      </div>
-      <div class="admin-stat">
-        <div class="num">${fmtMoney(allRevenue)}</div>
-        <div class="label">累計應收</div>
-      </div>
-      <div class="admin-stat">
-        <div class="num">${fmtMoney(outstanding)}</div>
-        <div class="label">尚未收款</div>
-      </div>
-    </div>`;
-
-  const byMember = {};
-  MEMBERS.forEach(m=> byMember[m] = { eggs:0, orders:0 });
+/* ================= 吃蛋概況 ================= */
+function getPeopleSummary(){
+  const map = {};
   ledger.records.forEach(r=>{
-    if(!byMember[r.name]) byMember[r.name] = { eggs:0, orders:0 };
-    byMember[r.name].eggs += r.count;
-    byMember[r.name].orders += 1;
+    const p = map[r.name] || (map[r.name] = { name:r.name, totalEggs:0, totalCost:0, orders:0, last:"" });
+    p.totalEggs += r.count;
+    p.totalCost += recCost(r);
+    p.orders += 1;
+    if(r.date > p.last) p.last = r.date;
   });
-
-  const rosterRows = MEMBERS.map(m=>{
-    const d = byMember[m];
-    return `<tr>
-      <td>${escapeHtml(m)}</td>
-      <td class="num-col">${d.orders}</td>
-      <td class="num-col">${d.eggs}</td>
-      <td class="num-col">${fmtMoney(d.eggs*12)}</td>
-    </tr>`;
-  }).join('');
-
-  detailEl.innerHTML = `
-    <table class="admin-table">
-      <tr><th>成員</th><th class="num-col">次數</th><th class="num-col">顆數</th><th class="num-col">應收</th></tr>
-      ${rosterRows}
-    </table>`;
-
-  detailEl.style.display = adminDetailOpen ? 'block' : 'none';
-  document.getElementById('admin-toggle-btn').textContent = adminDetailOpen ? '收合成員明細 ▴' : '查看成員明細 ▾';
+  const paid = {};
+  ledger.payments.forEach(p=>{ paid[p.name] = (paid[p.name] || 0) + p.amount; });
+  return Object.values(map).map(p=>{
+    const totalPaid = paid[p.name] || 0;
+    return { ...p, totalPaid, balance: p.totalCost - totalPaid };
+  }).sort((a,b)=> b.balance - a.balance || a.name.localeCompare(b.name));
 }
 
-function toggleAdminDetail(){
-  adminDetailOpen = !adminDetailOpen;
-  renderAdminSummary();
-}
-
-function render(){
-  renderKitchen();
-  renderAdminSummary();
+function renderPeople(){
+  const listEl = $('people-list');
   const summary = getPeopleSummary();
-  const listEl = document.getElementById('people-list');
-
-  if(summary.length===0){
-    listEl.innerHTML = `<div class="empty-state">還沒有紀錄，登記第一筆蛋吧 🥚</div>`;
+  if(summary.length === 0){
+    listEl.innerHTML = `<div class="empty-state">還沒有紀錄，登記第一筆蛋吧 ${sprite(SPR.EGG,2)}</div>`;
     return;
   }
+  listEl.innerHTML = summary.map(personBlock).join('');
+}
 
-  listEl.innerHTML = summary.map(p=>{
-    const cardsDone = Math.floor(p.totalEggs/10);
-    const remainder = p.totalEggs % 10;
-    const isOpen = expanded === p.name;
-    const badgeClass = p.balance > 0 ? 'badge-owed' : 'badge-clear';
-    const badgeText = p.balance > 0 ? `欠 ${fmtMoney(p.balance)}` : '已結清';
+function personBlock(p){
+  const isOpen = expanded === p.name;
+  const cardsDone = Math.floor(p.totalEggs / 10);
+  const rem = p.totalEggs % 10;
 
-    let detailHtml = '';
-    if(isOpen){
-      const records = ledger.records
-        .map((r,i)=>({...r, idx:i}))
-        .filter(r=>r.name===p.name)
-        .sort((a,b)=> a.date.localeCompare(b.date));
+  let stampClass, stampText;
+  if(p.balance > 0){ stampClass = 'stamp-owed'; stampText = `待付 ${fmtMoney(p.balance)} 元`; }
+  else if(p.balance < 0){ stampClass = 'stamp-credit'; stampText = `預存 ${fmtMoney(-p.balance)} 元`; }
+  else { stampClass = 'stamp-clear'; stampText = '已結清 ✓'; }
 
-      const rows = records.map(r=>{
-        if(editingIdx === r.idx){
-          return `
-            <tr class="edit-row">
-              <td colspan="3">
-                <div class="edit-row-inner">
-                  <div class="edit-field edit-field-date">
-                    <input type="date" id="edit-date-${r.idx}" value="${r.date}">
-                  </div>
-                  <div class="edit-field edit-field-count">
-                    <input type="number" min="1" id="edit-count-${r.idx}" value="${r.count}">
-                  </div>
-                  <div class="row-actions">
-                    <button class="edit-btn" onclick="saveEdit(${r.idx})">儲存</button>
-                    <button class="del" onclick="cancelEdit()">取消</button>
-                  </div>
-                </div>
-              </td>
-            </tr>`;
-        }
-        return `
-        <tr>
-          <td>${r.date}</td>
-          <td>${r.count} 顆</td>
-          <td>
-            <div class="row-actions">
-              <button class="edit-btn" onclick="startEdit(${r.idx})">編輯</button>
-              <button class="del" onclick="deleteRecord(${r.idx})">刪除</button>
-            </div>
-          </td>
-        </tr>`;
-      }).join('');
+  const seg = Array.from({length:10}, (_,i)=>`<span class="seg ${i<rem?'on':''}"></span>`).join('');
+  const colorIdx = Math.max(0, MEMBERS.indexOf(p.name)) % AVATAR_COLORS.length;
 
-      let pills = '';
-      for(let i=0;i<cardsDone;i++) pills += `<div class="egg-pill egg-full">🥚</div>`;
-      for(let i=0;i<remainder;i++) pills += `<div class="egg-pill egg-empty">🥚</div>`;
-      for(let i=remainder;i<10 && remainder>0;i++) pills += `<div class="egg-pill egg-empty" style="opacity:.35">·</div>`;
-
-      detailHtml = `
-        <div class="detail">
-          <div class="cards-strip">${pills}</div>
-          <table>
-            <tr><th>日期</th><th>顆數</th><th></th></tr>
-            ${rows}
-          </table>
-          <div style="font-size:13px; color:var(--ink-soft); margin-bottom:10px;">
-            累積 ${p.totalEggs} 顆・共 ${fmtMoney(p.totalCost)}・已付 ${fmtMoney(p.totalPaid)}
-          </div>
-          <div class="pay-row">
-            <div style="flex:1;">
-              <label>登記付款金額</label>
-              <input type="number" id="pay-${cssSafe(p.name)}" value="${Math.max(p.balance,0)}">
-            </div>
-            <button class="btn-sage" onclick="registerPayment('${escapeAttr(p.name)}')">登記付款</button>
-          </div>
-        </div>`;
-    }
-
-    return `
-      <div>
-        <div class="person" onclick="toggleExpand('${escapeAttr(p.name)}')">
-          <div>
-            <div class="person-name">${escapeHtml(p.name)}</div>
-            <div class="person-sub">${p.totalEggs} 顆・${cardsDone} 張整卡${remainder?`＋${remainder}顆`:''}</div>
-          </div>
-          <div class="badge ${badgeClass}">${badgeText}</div>
+  return `
+    <div class="pblock ${isOpen?'open':''}">
+      <div class="phead" data-name="${escapeAttr(p.name)}" onclick="toggleExpand(this.dataset.name)">
+        <div class="avatar" style="background:${AVATAR_COLORS[colorIdx]}">${escapeHtml(p.name.charAt(0).toUpperCase())}</div>
+        <div>
+          <div class="pname">${escapeHtml(p.name)}<span class="lv">LV.${cardsDone+1}</span></div>
+          <div class="pmeta">已集 ${cardsDone} 張${p.last ? '・<span class="nw">最近 ' + shortDate(p.last) + '</span>' : ''}</div>
+          <div class="seg-wrap"><div class="seg-row">${seg}</div><span class="seg-n">${rem}/10</span></div>
         </div>
-        ${detailHtml}
+        <div class="stamp ${stampClass}">${stampText}</div>
+        <div class="chev">${isOpen ? '▲' : '▼'}</div>
+      </div>
+      ${isOpen ? personDetail(p) : ''}
+    </div>`;
+}
+
+function recRow(r){
+  if(editingIdx === r.idx){
+    return `
+      <div class="rec-edit">
+        <div class="edit-row-inner">
+          <div class="edit-field edit-field-date"><input type="date" id="edit-date-${r.idx}" value="${r.date}"></div>
+          <div class="edit-field edit-field-count"><input type="number" inputmode="numeric" min="1" id="edit-count-${r.idx}" value="${r.count}"></div>
+          <div class="row-actions">
+            <button class="lnk lnk-ok" onclick="saveEdit(${r.idx})">儲存</button>
+            <button class="lnk" onclick="cancelEdit()">取消</button>
+          </div>
+        </div>
       </div>`;
-  }).join('');
+  }
+  const price = priceFor(r.date);
+  const today = todayStr();
+  const isToday = r.date === today;
+  const { y, m, d } = parseYMD(r.date);
+  const cy = Number(today.slice(0,4));
+  const wd = '週' + WD[new Date(y, m-1, d).getDay()];
+  const line1 = isToday ? '今天' : `${m}/${d}`;
+  const line2 = isToday ? `${m}/${d}` : (y !== cy ? `${y} ${wd}` : wd);
+  const chip = r.fulfilled === false ? '<span class="chip">待下鍋</span>' : '';
+  return `
+    <div class="rec">
+      <div class="rec-date ${isToday?'is-today':''}"><b>${line1}</b><span>${line2}</span></div>
+      <div class="rec-main"><b>${sprite(SPR.EGG,2)}<span>×${r.count}</span></b>${chip}</div>
+      <div class="rec-amt"><b>${fmtMoney(r.count*price)}</b><span>@${price}</span></div>
+      <div class="rec-actions">
+        <button class="lnk lnk-ok" onclick="startEdit(${r.idx})">編輯</button>
+        <button class="lnk lnk-del" onclick="deleteRecord(${r.idx})">刪除</button>
+      </div>
+    </div>`;
+}
+
+function groupByMonth(list, all){
+  const groups = [];
+  const map = {};
+  list.forEach(r=>{
+    const k = r.date.slice(0,7);
+    if(!map[k]){ map[k] = { key:k, items:[], eggs:0, cost:0 }; groups.push(map[k]); }
+    map[k].items.push(r);
+  });
+  // 月份小計以「該月全部紀錄」計算（包含上方最近紀錄裡的）
+  all.forEach(r=>{
+    const g = map[r.date.slice(0,7)];
+    if(g){ g.eggs += r.count; g.cost += recCost(r); }
+  });
+  return groups;
+}
+
+function personDetail(p){
+  const name = p.name;
+  const recs = ledger.records
+    .map((r,i)=>({ ...r, idx:i }))
+    .filter(r=>r.name === name)
+    .sort((a,b)=> b.date.localeCompare(a.date) || b.idx - a.idx);   // 新 → 舊
+  const recent = recs.slice(0,5);
+  const older = recs.slice(5);
+
+  const payments = ledger.payments
+    .map((x,i)=>({ ...x, idx:i }))
+    .filter(x=>x.name === name)
+    .sort((a,b)=> b.date.localeCompare(a.date) || b.idx - a.idx);
+
+  const histOpen = !!historyOpen[name];
+  const payOpen = !!paymentsOpen[name];
+  const balClass = p.balance > 0 ? 'owed' : (p.balance < 0 ? 'credit' : 'clear');
+  const balLabel = p.balance < 0 ? '預存' : '待付';
+
+  const olderHtml = older.length === 0 ? '' : `
+    <button class="toggle-btn" data-name="${escapeAttr(name)}" onclick="toggleHistory(this.dataset.name)">
+      ${histOpen ? '收合歷史紀錄 ▲' : `查看更早的 ${older.length} 筆紀錄 ▼`}
+    </button>
+    ${histOpen ? groupByMonth(older, recs).map(g=>{
+      const [gy, gm] = g.key.split('-');
+      return `<div class="month-h"><span>${gy}年${Number(gm)}月</span><span>當月 ${g.eggs} 顆・${fmtMoney(g.cost)}</span></div>${g.items.map(recRow).join('')}`;
+    }).join('') : ''}`;
+
+  const payHtml = payments.length === 0 ? '' : `
+    <button class="toggle-btn" data-name="${escapeAttr(name)}" onclick="togglePayments(this.dataset.name)">
+      ${payOpen ? '收合付款紀錄 ▲' : `付款紀錄（${payments.length} 筆）▼`}
+    </button>
+    ${payOpen ? payments.map(x=>`
+      <div class="payrow">
+        <span class="d">${shortDate(x.date)}</span>
+        <b>${fmtMoney(x.amount)}</b>
+        <button class="lnk lnk-del" onclick="deletePayment(${x.idx})">刪除</button>
+      </div>`).join('') : ''}`;
+
+  return `
+    <div class="pdetail">
+      <div class="sumgrid">
+        <div class="sumbox"><div class="l">累計應付</div><div class="v">${fmtMoney(p.totalCost)}</div></div>
+        <div class="sumbox"><div class="l">已付</div><div class="v">${fmtMoney(p.totalPaid)}</div></div>
+        <div class="sumbox ${balClass}"><div class="l">${balLabel}</div><div class="v">${fmtMoney(Math.abs(p.balance))}</div></div>
+      </div>
+
+      <div class="pay-row">
+        <div>
+          <label>登記付款金額</label>
+          <input type="number" inputmode="numeric" id="pay-${cssSafe(name)}" value="${Math.max(p.balance,0)}">
+        </div>
+        <button class="btn-green" data-name="${escapeAttr(name)}" onclick="registerPayment(this.dataset.name)">登記付款</button>
+      </div>
+
+      <div class="sub-h"><span>最近紀錄</span><small>共 ${recs.length} 筆・新到舊</small></div>
+      ${recent.map(recRow).join('')}
+      ${olderHtml}
+      ${payHtml ? `<div class="sub-h"><span>付款</span></div>${payHtml}` : ''}
+    </div>`;
 }
 
 function toggleExpand(name){
-  expanded = expanded === name ? null : name;
-  render();
-}
-
-async function addRecord(){
-  const name = document.getElementById('in-name').value;
-  const date = document.getElementById('in-date').value;
-  const count = pickedCount;
-
-  if(!name){ alert('請選擇姓名'); return; }
-  if(!date){ alert('請選擇日期'); return; }
-  if(!count || count < 1){ alert('顆數要大於 0'); return; }
-
-  ledger.records.push({ name, date, count, fulfilled: false });
-  await saveLedger();
-  document.getElementById('in-name').value = '';
-  pickedCount = 1;
-  renderEggPicker();
-  render();
-  showToast(`✅ 已送出！${name} 的 ${count} 顆蛋，煮蛋人收到了 🐤`);
-}
-
-function startEdit(idx){
-  editingIdx = idx;
-  render();
-}
-
-function cancelEdit(){
+  expanded = (expanded === name) ? null : name;
   editingIdx = null;
-  render();
+  renderPeople();
 }
+function toggleHistory(name){ historyOpen[name] = !historyOpen[name]; renderPeople(); }
+function togglePayments(name){ paymentsOpen[name] = !paymentsOpen[name]; renderPeople(); }
+
+/* ---- 編輯 / 刪除 / 付款（以「內容」比對，避免多人同時操作時位置錯位） ---- */
+function sameRec(a, b){ return a.name === b.name && a.date === b.date && a.count === b.count; }
+function samePay(a, b){ return a.name === b.name && a.date === b.date && a.amount === b.amount; }
+
+function startEdit(idx){ editingIdx = idx; renderPeople(); }
+function cancelEdit(){ editingIdx = null; renderPeople(); }
 
 async function saveEdit(idx){
-  const dateInput = document.getElementById(`edit-date-${idx}`);
-  const countInput = document.getElementById(`edit-count-${idx}`);
-  const date = dateInput.value;
-  const count = parseInt(countInput.value, 10);
-
+  const date = $(`edit-date-${idx}`).value;
+  const count = parseInt($(`edit-count-${idx}`).value, 10);
   if(!date){ alert('請選擇日期'); return; }
   if(!count || count < 1){ alert('顆數要大於 0'); return; }
 
-  ledger.records[idx].date = date;
-  ledger.records[idx].count = count;
+  const sig = { ...ledger.records[idx] };
+  const ok = await mutate(l=>{
+    const j = l.records.findIndex(r=>sameRec(r, sig));
+    if(j < 0){ alert('這筆紀錄剛剛被其他人更新過了，已為你重新載入最新資料'); return false; }
+    l.records[j].date = date;
+    l.records[j].count = count;
+  });
   editingIdx = null;
-  await saveLedger();
-  render();
+  renderAll();
+  if(ok) showToast('★ 已更新紀錄');
 }
 
 async function deleteRecord(idx){
   if(!confirm('確定要刪除這筆紀錄嗎？')) return;
-  ledger.records.splice(idx,1);
-  await saveLedger();
-  render();
+  const sig = { ...ledger.records[idx] };
+  const ok = await mutate(l=>{
+    const j = l.records.findIndex(r=>sameRec(r, sig));
+    if(j < 0){ alert('這筆紀錄剛剛被其他人更新過了，已為你重新載入最新資料'); return false; }
+    l.records.splice(j, 1);
+  });
+  renderAll();
+  if(ok) showToast('★ 已刪除紀錄');
 }
 
 async function registerPayment(name){
-  const input = document.getElementById(`pay-${cssSafe(name)}`);
-  const amount = parseFloat(input.value);
+  const input = $(`pay-${cssSafe(name)}`);
+  const amount = Number(input.value);
   if(!amount || amount <= 0){ alert('請輸入有效金額'); return; }
-  ledger.payments.push({ name, date: todayStr(), amount });
-  await saveLedger();
-  render();
+  const entry = { name, date: todayStr(), amount };
+  const ok = await mutate(l=>{ l.payments.push(entry); });
+  renderAll();
+  if(ok) showToast(`★ 已登記 ${name} 付款 ${fmtMoney(amount)}`);
 }
 
-function escapeHtml(s){
-  return s.replace(/[&<>"']/g, c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+async function deletePayment(idx){
+  if(!confirm('確定要刪除這筆付款紀錄嗎？')) return;
+  const sig = { ...ledger.payments[idx] };
+  const ok = await mutate(l=>{
+    const j = l.payments.findIndex(x=>samePay(x, sig));
+    if(j < 0){ alert('這筆付款紀錄剛剛被其他人更新過了，已為你重新載入最新資料'); return false; }
+    l.payments.splice(j, 1);
+  });
+  renderAll();
+  if(ok) showToast('★ 已刪除付款紀錄');
 }
-function escapeAttr(s){ return escapeHtml(s).replace(/"/g,'&quot;'); }
-function cssSafe(s){ return s.replace(/[^a-zA-Z0-9]/g,'_'); }
 
+/* ================= 蛋蛋明細表 ================= */
+function renderAdmin(){
+  const today = todayStr();
+  const recs = ledger.records;
+  const todayEggs = recs.filter(r=>r.date === today).reduce((s,r)=>s+r.count, 0);
+  const allEggs = recs.reduce((s,r)=>s+r.count, 0);
+  const allRevenue = recs.reduce((s,r)=>s+recCost(r), 0);
+  const allPaid = ledger.payments.reduce((s,p)=>s+p.amount, 0);
+  const outstanding = allRevenue - allPaid;
+
+  $('admin-dashboard').innerHTML = `
+    <div class="admin-grid">
+      <div class="stat hot"><div class="num">${todayEggs} 顆</div><div class="label">今日訂購</div></div>
+      <div class="stat"><div class="num">${allEggs} 顆</div><div class="label">累計訂購</div></div>
+      <div class="stat"><div class="num">${fmtMoney(allRevenue)}</div><div class="label">累計應收</div></div>
+      <div class="stat warn"><div class="num">${fmtMoney(outstanding)}</div><div class="label">尚未收款</div></div>
+    </div>`;
+
+  const by = {};
+  const ensure = n => by[n] || (by[n] = { orders:0, eggs:0, cost:0, paid:0 });
+  MEMBERS.forEach(ensure);
+  recs.forEach(r=>{ const o = ensure(r.name); o.orders += 1; o.eggs += r.count; o.cost += recCost(r); });
+  ledger.payments.forEach(p=>{ ensure(p.name).paid += p.amount; });
+  const names = [...MEMBERS, ...Object.keys(by).filter(n=>!MEMBERS.includes(n)).sort()];
+
+  let tOrders = 0, tEggs = 0, tCost = 0, tDue = 0;
+  const rows = names.map(n=>{
+    const o = by[n];
+    const due = o.cost - o.paid;
+    tOrders += o.orders; tEggs += o.eggs; tCost += o.cost; tDue += due;
+    return `<tr>
+      <td>${escapeHtml(n)}</td>
+      <td class="n">${o.orders}</td>
+      <td class="n">${o.eggs}</td>
+      <td class="n">${fmtMoney(o.cost)}</td>
+      <td class="n ${due>0?'due':''}">${fmtMoney(due)}</td>
+    </tr>`;
+  }).join('');
+
+  $('admin-detail').innerHTML = `
+    <div class="table-scroll">
+      <table class="admin-table">
+        <thead><tr><th>成員</th><th class="n">次數</th><th class="n">顆數</th><th class="n">應收</th><th class="n">待收</th></tr></thead>
+        <tbody>${rows}</tbody>
+        <tfoot><tr><td>合計</td><td class="n">${tOrders}</td><td class="n">${tEggs}</td><td class="n">${fmtMoney(tCost)}</td><td class="n">${fmtMoney(tDue)}</td></tr></tfoot>
+      </table>
+    </div>`;
+
+  $('admin-detail').style.display = adminDetailOpen ? 'block' : 'none';
+  $('admin-toggle-btn').style.marginTop = '2px';
+  $('admin-toggle-btn').textContent = adminDetailOpen ? '收合成員明細 ▲' : '查看成員明細 ▼';
+}
+function toggleAdminDetail(){
+  adminDetailOpen = !adminDetailOpen;
+  renderAdmin();
+}
+
+function renderAll(){
+  renderKitchen();
+  renderPeople();
+  renderAdmin();
+}
+
+initSprites();
+renderBlurb();
 loadLedger();
 </script>
 </body>
